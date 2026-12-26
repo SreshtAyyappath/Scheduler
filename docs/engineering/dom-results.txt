@@ -1,0 +1,10 @@
+
+> dom
+> SCHEDULER_BRIDGE=1 WIDTH=1366 go test -count=1 -run TestBridge && SCHEDULER_BRIDGE=1 WIDTH=390 go test -count=1 -run TestBridge
+
+{ width: 1366, bootToDayMs: 113, switchToMonthMs: 19, heapMiB: 37 }
+PASS
+ok  	scheduler	0.449s
+{ width: 390, bootToDayMs: 114, switchToMonthMs: 18, heapMiB: 30 }
+PASS
+ok  	scheduler	0.450s

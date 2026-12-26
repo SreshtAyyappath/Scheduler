@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: scheduler
+cpu: Intel(R) Core(TM) i7-14650HX
+BenchmarkPlan/30-4          	    2739	    125214 ns/op	  104746 B/op	     401 allocs/op
+BenchmarkPlan/30-4          	    3837	     90931 ns/op	  104744 B/op	     401 allocs/op
+BenchmarkPlan/30-4          	    2514	    120144 ns/op	  104744 B/op	     401 allocs/op
+BenchmarkPlan/2000-4        	    1704	    182384 ns/op	  104744 B/op	     401 allocs/op
+BenchmarkPlan/2000-4        	    1645	    238225 ns/op	  104744 B/op	     401 allocs/op
+BenchmarkPlan/2000-4        	    1394	    221561 ns/op	  104744 B/op	     401 allocs/op
+BenchmarkRecurrence-4       	    3861	    139280 ns/op	  398656 B/op	     376 allocs/op
+BenchmarkRecurrence-4       	    4297	    107151 ns/op	  398656 B/op	     376 allocs/op
+BenchmarkRecurrence-4       	    4021	     88701 ns/op	  398656 B/op	     376 allocs/op
+BenchmarkCalendarDecode-4   	      67	   5803900 ns/op	 161.28 MB/s	 2856681 B/op	    2057 allocs/op
+BenchmarkCalendarDecode-4   	      67	   6146447 ns/op	 152.29 MB/s	 2856707 B/op	    2057 allocs/op
+BenchmarkCalendarDecode-4   	      58	   6203967 ns/op	 150.88 MB/s	 2856853 B/op	    2062 allocs/op
+BenchmarkConcurrentRead-4   	    2024	    174432 ns/op	  251828 B/op	     152 allocs/op
+BenchmarkConcurrentRead-4   	    2106	    173028 ns/op	  249778 B/op	     158 allocs/op
+BenchmarkConcurrentRead-4   	    1999	    172184 ns/op	  253698 B/op	     153 allocs/op
+BenchmarkExecuteSync-4      	    1284	    387801 ns/op	  208815 B/op	     507 allocs/op
+BenchmarkExecuteSync-4      	    1006	    386592 ns/op	  208851 B/op	     508 allocs/op
+BenchmarkExecuteSync-4      	     927	    383060 ns/op	  208810 B/op	     507 allocs/op
+PASS
+ok  	scheduler	6.919s

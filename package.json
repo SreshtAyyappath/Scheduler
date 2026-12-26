@@ -1,0 +1,27 @@
+{
+  "name": "scheduler",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@types/luxon": "3.7.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "lucide-react": "0.503.0",
+    "luxon": "3.7.2",
+    "motion": "14.10.1",
+    "playwright": "1.65.1",
+    "prettier": "3.8.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.6"
+  },
+  "scripts": {
+    "build": "tsc && vite build && node cache.mjs",
+    "test": "node browser.mjs",
+    "dom": "SCHEDULER_BRIDGE=1 WIDTH=1366 go test -count=1 -run TestBridge && SCHEDULER_BRIDGE=1 WIDTH=390 go test -count=1 -run TestBridge"
+  },
+  "devDependencies": {
+    "jsdom": "20.0.3"
+  }
+}

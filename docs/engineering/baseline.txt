@@ -1,0 +1,21 @@
+goos: linux
+goarch: amd64
+pkg: scheduler
+cpu: Intel(R) Core(TM) i7-14650HX
+BenchmarkPlan/30-4          	      19	  17293539 ns/op	 3435688 B/op	  182889 allocs/op
+BenchmarkPlan/30-4          	      21	  16772603 ns/op	 3435375 B/op	  182889 allocs/op
+BenchmarkPlan/30-4          	      20	  17636643 ns/op	 3435384 B/op	  182889 allocs/op
+BenchmarkPlan/2000-4        	      18	  18057450 ns/op	 3435373 B/op	  182889 allocs/op
+BenchmarkPlan/2000-4        	      20	  17983094 ns/op	 3435375 B/op	  182889 allocs/op
+BenchmarkPlan/2000-4        	      20	  18270344 ns/op	 3435376 B/op	  182889 allocs/op
+BenchmarkRecurrence-4       	    3702	    111333 ns/op	  398656 B/op	     376 allocs/op
+BenchmarkRecurrence-4       	    2936	    134534 ns/op	  398656 B/op	     376 allocs/op
+BenchmarkRecurrence-4       	    3878	    121495 ns/op	  398656 B/op	     376 allocs/op
+BenchmarkCalendarDecode-4   	      51	   6703524 ns/op	 139.63 MB/s	 2856664 B/op	    2046 allocs/op
+BenchmarkCalendarDecode-4   	      61	   6127084 ns/op	 152.77 MB/s	 2856680 B/op	    2056 allocs/op
+BenchmarkCalendarDecode-4   	      68	   6676046 ns/op	 140.21 MB/s	 2856953 B/op	    2055 allocs/op
+BenchmarkConcurrentRead-4   	     604	    589785 ns/op	  240416 B/op	     158 allocs/op
+BenchmarkConcurrentRead-4   	     758	    522281 ns/op	  239657 B/op	     161 allocs/op
+BenchmarkConcurrentRead-4   	     716	    530070 ns/op	  244952 B/op	     157 allocs/op
+PASS
+ok  	scheduler	6.152s

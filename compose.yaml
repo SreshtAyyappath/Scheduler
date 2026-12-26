@@ -1,0 +1,56 @@
+name: scheduler
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: scheduler
+      RUNTIME_PASSWORD: ${RUNTIME_PASSWORD:?configure .env}
+      POSTGRES_PASSWORD: ${ADMIN_PASSWORD:?configure .env}
+      DB_PASSWORD: ${DB_PASSWORD:?configure .env}
+    volumes:
+      - schedulerdb:/var/lib/postgresql/data
+      - ./scripts/runtime-role.sh:/docker-entrypoint-initdb.d/runtime.sh:ro
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d scheduler"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  migrate:
+    build: .
+    command: ["migrate"]
+    environment:
+      DATABASE_URL: postgres://scheduler:${DB_PASSWORD}@db/scheduler?sslmode=disable
+      GRANT_RUNTIME: "1"
+    networks: [internal]
+    depends_on:
+      db: {condition: service_healthy}
+  app:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://scheduler_runtime:${RUNTIME_PASSWORD}@db/scheduler?sslmode=disable
+      SKIP_MIGRATE: "1"
+      RUNTIME_PASSWORD: ""
+      ADMIN_PASSWORD: ""
+      DB_PASSWORD: ""
+      LISTEN: ":8787"
+    ports: ["127.0.0.1:8787:8787"]
+    networks: [internal,edge]
+    depends_on:
+      db: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1:8787/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+networks:
+  internal: {internal: true}
+  edge:
+volumes:
+  schedulerdb:

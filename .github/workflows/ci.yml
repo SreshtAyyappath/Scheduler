@@ -1,0 +1,62 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+          cache: npm
+      - run: npm ci --no-audit
+      - run: |
+          test -z "$(gofmt -l *.go internal)"
+          node node_modules/prettier/bin/prettier.cjs --check '*.tsx' model.ts '*.mjs' dom.cjs index.html style.css
+          go mod verify
+          go vet ./...
+          go test -race -count=1 ./...
+          go test -run '^$' -fuzz FuzzSubtract -fuzztime 10s ./internal/schedule
+      - run: npm run build && npm run dom && NIGHT_REPLAN=1 npm run dom && CHANGE_PLAN=1 npm run dom && SATURDAY_GAMES=1 npm run dom
+      - run: ./scripts/test-postgres.sh
+      - run: npx playwright install --with-deps chromium && npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calendar-screens
+          path: screenshots/
+  dependencies:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 ./...
+      - run: npm audit --audit-level=high
+        if: always()
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - run: |
+          ./scripts/configure.sh
+          docker compose -f compose.yaml -f compose.prod.yaml config --quiet
+          docker buildx build --platform linux/amd64,linux/arm64 --output=type=cacheonly .
+          docker compose up --build --wait --wait-timeout 150
+          curl --fail http://127.0.0.1:8787/ready
+          docker compose exec -T app /app/scheduler invite >/dev/null
+      - if: always()
+        run: docker compose down -v
